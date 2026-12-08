@@ -1,0 +1,108 @@
+@StudentManagementAPI_HostAddress = http://localhost:5155
+
+GET {{StudentManagementAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+GET {{StudentManagementAPI_HostAddress}}/api/students
+Accept: application/json
+
+###
+
+GET {{StudentManagementAPI_HostAddress}}/api/students/with-admissions/disconnected
+Accept: application/json
+
+###
+
+GET {{StudentManagementAPI_HostAddress}}/api/students/1
+Accept: application/json
+
+###
+
+POST {{StudentManagementAPI_HostAddress}}/api/students
+Content-Type: application/json
+Accept: application/json
+
+{
+  "fullName": "Aarav Sharma",
+  "email": "aarav.sharma@example.com",
+  "course": "Computer Science"
+}
+
+###
+
+PUT {{StudentManagementAPI_HostAddress}}/api/students/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "fullName": "Aarav Sharma",
+  "email": "aarav.sharma@example.com",
+  "course": "Data Science"
+}
+
+###
+
+DELETE {{StudentManagementAPI_HostAddress}}/api/students/1
+Accept: application/json
+
+###
+
+POST {{StudentManagementAPI_HostAddress}}/api/students/enroll
+Content-Type: application/json
+Accept: application/json
+
+{
+  "fullName": "Neha Kulkarni",
+  "email": "neha.kulkarni@example.com",
+  "course": "Artificial Intelligence",
+  "admissionDate": "2026-12-07",
+  "status": "Approved"
+}
+
+###
+
+DELETE {{StudentManagementAPI_HostAddress}}/api/students/1/cascade
+Accept: application/json
+
+###
+
+GET {{StudentManagementAPI_HostAddress}}/api/admissions
+Accept: application/json
+
+###
+
+GET {{StudentManagementAPI_HostAddress}}/api/admissions/1
+Accept: application/json
+
+###
+
+POST {{StudentManagementAPI_HostAddress}}/api/admissions
+Content-Type: application/json
+Accept: application/json
+
+{
+  "studentId": 1,
+  "admissionDate": "2026-12-07",
+  "status": "Pending"
+}
+
+###
+
+PUT {{StudentManagementAPI_HostAddress}}/api/admissions/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "studentId": 1,
+  "admissionDate": "2026-12-07",
+  "status": "Approved"
+}
+
+###
+
+DELETE {{StudentManagementAPI_HostAddress}}/api/admissions/1
+Accept: application/json
+
+###
