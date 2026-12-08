@@ -1,4 +1,3 @@
-
 # Student Management API
 
 A RESTful Student Management API built using ASP.NET Core .NET 10, C#, ADO.NET, and Microsoft SQL Server.
@@ -47,9 +46,9 @@ StudentManagementAPI provides endpoints for managing students and their admissio
 
 ## Database
 
-Database: StudentManagementDb
+**Database:** StudentManagementDb
 
-Tables:
+**Tables:**
 - dbo.Students
 - dbo.Admissions
 
@@ -68,27 +67,37 @@ The database schema must be created separately before running the API.
 
 1. Clone the repository.
 
-   git clone https://github.com/YOUR_USERNAME/StudentManagementAPI.git
+```bash
+git clone https://github.com/theanshpandeyy/StudentManagementSystem.git
+```
 
 2. Navigate to the project directory.
 
-   cd StudentManagementAPI
+```bash
+cd StudentManagementSystem
+```
 
-3. Configure your SQL Server connection string in appsettings.Development.json.
+3. Configure your SQL Server connection string in `appsettings.Development.json`.
 
-4. Make sure StudentManagementDb and its required tables exist.
+4. Make sure `StudentManagementDb` and its required tables exist.
 
 5. Restore dependencies.
 
-   dotnet restore
+```bash
+dotnet restore
+```
 
 6. Build the project.
 
-   dotnet build
+```bash
+dotnet build
+```
 
 7. Run the API.
 
-   dotnet run
+```bash
+dotnet run
+```
 
 ## API Endpoints
 
@@ -113,7 +122,7 @@ The database schema must be created separately before running the API.
 
 ## Configuration
 
-Memory caching can be controlled through the CacheSettings section in appsettings.json.
+Memory caching can be controlled through the CacheSettings section in `appsettings.json`.
 
 Database connection strings should be configured locally and must not be committed to the repository.
 
@@ -126,7 +135,9 @@ API endpoints can be tested using:
 
 ## Author
 
-Prince Maurya
+**Ansh Pandey**
+
+GitHub: [@theanshpandeyy](https://github.com/theanshpandeyy)
 
 ## License
 
