@@ -1,144 +1,160 @@
-# Student Management API
+# Student Management System – REST API
 
-A RESTful Student Management API built using ASP.NET Core .NET 10, C#, ADO.NET, and Microsoft SQL Server.
+A backend application developed with ASP.NET Core Web API (.NET 10), C#, ADO.NET, and SQL Server for handling student information and admission-related operations.
 
-## Overview
+## 1. Project Introduction
 
-StudentManagementAPI provides endpoints for managing students and their admission records. It demonstrates connected and disconnected ADO.NET data access, SQL transactions, configurable memory caching, and centralized exception handling.
+The Student Management API provides a structured interface for performing student and admission management tasks through REST endpoints.
 
-## Technologies Used
+The application demonstrates practical backend development concepts, including SQL Server connectivity, connected and disconnected data operations, transactional processing, in-memory caching, dependency injection, and standardized error responses.
 
-- C#
-- ASP.NET Core Web API (.NET 10)
-- ADO.NET
-- Microsoft.Data.SqlClient
-- Microsoft SQL Server
-- IMemoryCache
-- Dependency Injection
-- REST API
-- ProblemDetails
+## 2. Technology Stack
 
-## Architecture
+| Technology | Purpose |
+|---|---|
+| C# | Application development |
+| ASP.NET Core Web API (.NET 10) | API framework |
+| ADO.NET | Database operations |
+| Microsoft.Data.SqlClient | SQL Server connectivity |
+| Microsoft SQL Server | Relational database |
+| IMemoryCache | In-memory data caching |
+| Dependency Injection | Service management |
+| ProblemDetails | Standardized error responses |
+| REST | API communication |
 
-- Controllers - HTTP request handling
-- Services - Business logic and caching
-- Repositories - SQL Server data access
-- Models - Domain entities
-- DTOs - Request and response contracts
-- Data - SQL connection factory
-- Options - Configuration classes
-- Exceptions - Custom exception handling
+## 3. Application Structure
 
-## Key Features
+The solution follows a layered architecture to separate responsibilities.
 
-- Student CRUD operations
-- Admission CRUD operations
-- Parameterized SQL queries
-- Connected data access using SqlDataReader
-- Disconnected data access using SqlDataAdapter and DataSet
-- DataRelation for parent-child relationships
-- Multi-table SQL transactions
-- Commit and rollback support
-- Configurable IMemoryCache
-- Cache invalidation
-- Foreign-key and duplicate-email conflict handling
-- Centralized ProblemDetails exception handling
+- **Controllers:** Handle incoming HTTP requests and return API responses.
+- **Services:** Implement business rules and caching operations.
+- **Repositories:** Execute database queries and manage SQL operations.
+- **Models:** Define application entities.
+- **DTOs:** Specify the structure of incoming and outgoing data.
+- **Data:** Provides database connection management.
+- **Options:** Contains configuration-related classes.
+- **Exceptions:** Handles application-specific errors.
 
-## Database
+## 4. Functional Capabilities
 
-**Database:** StudentManagementDb
+The API includes the following functionality:
 
-**Tables:**
-- dbo.Students
-- dbo.Admissions
+- Create, retrieve, modify, and remove student records.
+- Perform CRUD operations on admission records.
+- Execute parameterized SQL statements.
+- Retrieve records using `SqlDataReader`.
+- Implement disconnected data retrieval with `SqlDataAdapter` and `DataSet`.
+- Establish parent-child relationships using `DataRelation`.
+- Execute operations involving multiple database tables within SQL transactions.
+- Support transaction commit and rollback.
+- Configure memory caching through `IMemoryCache`.
+- Invalidate cached entries when data changes.
+- Handle duplicate email and foreign-key conflicts.
+- Return structured error information through centralized `ProblemDetails` handling.
 
-The database schema must be created separately before running the API.
+## 5. Database Design
 
-## Getting Started
+**Database Name:** `StudentManagementDb`
+
+**Required Tables:**
+
+| Table | Description |
+|---|---|
+| `dbo.Students` | Stores student information |
+| `dbo.Admissions` | Stores student admission details |
+
+The SQL database and required table definitions must be prepared before starting the application.
+
+## 6. Setup and Execution
 
 ### Prerequisites
 
+Install the following tools:
+
 - .NET 10 SDK
 - Microsoft SQL Server
-- SQL Server Management Studio
+- SQL Server Management Studio (SSMS)
 - Git
 
-### Installation
-
-1. Clone the repository.
+### Step 1: Download the Repository
 
 ```bash
 git clone https://github.com/theanshpandeyy/StudentManagementSystem.git
 ```
 
-2. Navigate to the project directory.
+### Step 2: Open the Project Directory
 
 ```bash
 cd StudentManagementSystem
 ```
 
-3. Configure your SQL Server connection string in `appsettings.Development.json`.
+### Step 3: Set Up Database Connectivity
 
-4. Make sure `StudentManagementDb` and its required tables exist.
+Update the SQL Server connection string inside:
 
-5. Restore dependencies.
+`appsettings.Development.json`
+
+Use the appropriate local SQL Server instance and database credentials.
+
+### Step 4: Prepare the Database
+
+Create `StudentManagementDb` and ensure both required tables are available.
+
+### Step 5: Restore Packages
 
 ```bash
 dotnet restore
 ```
 
-6. Build the project.
+### Step 6: Compile the Application
 
 ```bash
 dotnet build
 ```
 
-7. Run the API.
+### Step 7: Start the API
 
 ```bash
 dotnet run
 ```
 
-## API Endpoints
+## 7. Available API Routes
 
-### Students
+### Student Operations
 
-- GET /api/students
-- GET /api/students/{id}
-- POST /api/students
-- PUT /api/students/{id}
-- DELETE /api/students/{id}
-- GET /api/students/with-admissions/disconnected
-- POST /api/students/enroll
-- DELETE /api/students/{id}/cascade
+| HTTP Method | Endpoint | Function |
+|---|---|---|
+| GET | `/api/students` | Retrieve all students |
+| GET | `/api/students/{id}` | Retrieve a student by ID |
+| POST | `/api/students` | Add a student |
+| PUT | `/api/students/{id}` | Modify student information |
+| DELETE | `/api/students/{id}` | Remove a student |
+| GET | `/api/students/with-admissions/disconnected` | Retrieve student and admission data using disconnected access |
+| POST | `/api/students/enroll` | Perform student enrollment |
+| DELETE | `/api/students/{id}/cascade` | Delete a student with related records |
 
-### Admissions
+### Admission Operations
 
-- GET /api/admissions
-- GET /api/admissions/{id}
-- POST /api/admissions
-- PUT /api/admissions/{id}
-- DELETE /api/admissions/{id}
+| HTTP Method | Endpoint | Function |
+|---|---|---|
+| GET | `/api/admissions` | Retrieve all admissions |
+| GET | `/api/admissions/{id}` | Retrieve an admission by ID |
+| POST | `/api/admissions` | Create an admission |
+| PUT | `/api/admissions/{id}` | Update an admission |
+| DELETE | `/api/admissions/{id}` | Delete an admission |
 
-## Configuration
+## 8. Application Configuration
 
-Memory caching can be controlled through the CacheSettings section in `appsettings.json`.
+The application supports configurable caching through the `CacheSettings` section in `appsettings.json`.
 
-Database connection strings should be configured locally and must not be committed to the repository.
+Database connection details should be maintained in local configuration files. Sensitive credentials and connection strings should not be uploaded to a public GitHub repository.
 
-## Testing
+## 9. API Verification
 
-API endpoints can be tested using:
-- StudentManagementAPI.http
+The implemented routes can be tested using:
+
+- `StudentManagementAPI.http`
 - Postman
-- HTTP requests
+- Standard HTTP clients
 
-## Author
-
-**Ansh Pandey**
-
-GitHub: [@theanshpandeyy](https://github.com/theanshpandeyy)
-
-## License
-
-This project is available for educational and demonstration purposes.
+These tools can be used to send requests, inspect responses, and verify the behavior of different API
